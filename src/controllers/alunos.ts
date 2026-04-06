@@ -27,14 +27,19 @@ const prismaErrorCodes: Record<string, number> = {
     create: async (request: Request, response: Response) => {
         try{                                            // @ts-ignore
         const { name, cpf, email, idade } = request.body;
-    const user = await prisma.alunos.create({
-        data: {
-            name,
-            email,
-            idade,
-            cpf
-        },
-    });
+
+          if (!name || !cpf || !email || !idade) {
+            return response.status(400).json("Dados do aluno incompleto")
+          }
+
+        const user = await prisma.alunos.create({
+            data: {
+                name,
+                email,
+                idade,
+                cpf
+            },
+        });
     return response.status(201).json(user);
 
     }catch(e){
@@ -53,7 +58,7 @@ const prismaErrorCodes: Record<string, number> = {
             id: +id,
             },
         });
-        return response.status(200).json(user);
+        return response.status (200).json(user);
 
         } catch (e) {
         if (e instanceof Prisma.PrismaClientKnownRequestError) {

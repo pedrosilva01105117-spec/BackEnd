@@ -384,7 +384,9 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 
 export const ModelName = {
-  Alunos: 'Alunos'
+  Alunos: 'Alunos',
+  Cursos: 'Cursos',
+  Funcionarios: 'Funcionarios'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -400,7 +402,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "alunos"
+    modelProps: "alunos" | "cursos" | "funcionarios"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -478,6 +480,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Cursos: {
+      payload: Prisma.$CursosPayload<ExtArgs>
+      fields: Prisma.CursosFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CursosFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CursosFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>
+        }
+        findFirst: {
+          args: Prisma.CursosFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CursosFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>
+        }
+        findMany: {
+          args: Prisma.CursosFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>[]
+        }
+        create: {
+          args: Prisma.CursosCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>
+        }
+        createMany: {
+          args: Prisma.CursosCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CursosCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>[]
+        }
+        delete: {
+          args: Prisma.CursosDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>
+        }
+        update: {
+          args: Prisma.CursosUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>
+        }
+        deleteMany: {
+          args: Prisma.CursosDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CursosUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CursosUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>[]
+        }
+        upsert: {
+          args: Prisma.CursosUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CursosPayload>
+        }
+        aggregate: {
+          args: Prisma.CursosAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCursos>
+        }
+        groupBy: {
+          args: Prisma.CursosGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CursosGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CursosCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CursosCountAggregateOutputType> | number
+        }
+      }
+    }
+    Funcionarios: {
+      payload: Prisma.$FuncionariosPayload<ExtArgs>
+      fields: Prisma.FuncionariosFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FuncionariosFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FuncionariosFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>
+        }
+        findFirst: {
+          args: Prisma.FuncionariosFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FuncionariosFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>
+        }
+        findMany: {
+          args: Prisma.FuncionariosFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>[]
+        }
+        create: {
+          args: Prisma.FuncionariosCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>
+        }
+        createMany: {
+          args: Prisma.FuncionariosCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FuncionariosCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>[]
+        }
+        delete: {
+          args: Prisma.FuncionariosDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>
+        }
+        update: {
+          args: Prisma.FuncionariosUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>
+        }
+        deleteMany: {
+          args: Prisma.FuncionariosDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FuncionariosUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FuncionariosUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>[]
+        }
+        upsert: {
+          args: Prisma.FuncionariosUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FuncionariosPayload>
+        }
+        aggregate: {
+          args: Prisma.FuncionariosAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFuncionarios>
+        }
+        groupBy: {
+          args: Prisma.FuncionariosGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FuncionariosGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FuncionariosCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FuncionariosCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -527,12 +677,46 @@ export const AlunosScalarFieldEnum = {
 export type AlunosScalarFieldEnum = (typeof AlunosScalarFieldEnum)[keyof typeof AlunosScalarFieldEnum]
 
 
+export const CursosScalarFieldEnum = {
+  id: 'id',
+  nome: 'nome',
+  professor: 'professor',
+  cargaHoraria: 'cargaHoraria',
+  descricao: 'descricao',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CursosScalarFieldEnum = (typeof CursosScalarFieldEnum)[keyof typeof CursosScalarFieldEnum]
+
+
+export const FuncionariosScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  senha: 'senha',
+  admin: 'admin',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FuncionariosScalarFieldEnum = (typeof FuncionariosScalarFieldEnum)[keyof typeof FuncionariosScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -559,6 +743,13 @@ export type StringFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
     
 
 
@@ -664,6 +855,8 @@ export type PrismaClientOptions = ({
 }
 export type GlobalOmitConfig = {
   alunos?: Prisma.AlunosOmit
+  cursos?: Prisma.CursosOmit
+  funcionarios?: Prisma.FuncionariosOmit
 }
 
 /* Types for Logging */

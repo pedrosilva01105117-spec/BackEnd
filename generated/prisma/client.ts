@@ -46,3 +46,13 @@ export { Prisma }
  * 
  */
 export type Alunos = Prisma.AlunosModel
+/**
+ * Model Cursos
+ * 
+ */
+export type Cursos = Prisma.CursosModel
+/**
+ * Model Funcionarios
+ * 
+ */
+export type Funcionarios = Prisma.FuncionariosModel

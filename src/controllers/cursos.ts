@@ -20,7 +20,12 @@ export default {
     },
   create: async(request: Request, response: Response) => {
         try{                                                           // @ts-ignore
-            const {nome, professor, cargaHoraria, descricao} = request.body;
+            const {name, professor, cargaHoraria, descricao} = request.body;
+
+            if(!name || !cargaHoraria || !descricao ){
+                return response.status(400).json("Dados do cursos incompleto")
+            }
+
             const user =await prisma.cursos.create({
                 data:{
                     nome,
